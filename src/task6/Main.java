@@ -10,31 +10,40 @@ public class Main {
                 new PushNotification(),
                 new TelegramNotification()
         };
-        getChoice();
+        for (Notification notification : notifications) {
+            notification.send("Hello World!");
+        }
+        System.out.println("--------------------");
+        getChoice(notifications);
     }
 
-    public static void getChoice() {
+    public static void getChoice(Notification[] notifications) {
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Choose one 1-Email, 2-SMS, 3-Push, 4-Telegram:");
+        System.out.println("Choose one of Them:" +
+                "\n1-Email" +
+                "\n2-SMS" +
+                "\n3-Push" +
+                "\n4-Telegram");
         int choice = scanner.nextInt();
         scanner.nextLine();
-        System.out.print("Mesajı daxil edin: ");
+        System.out.print("Enter the message: ");
         String message = scanner.nextLine();
         switch (choice) {
             case 1:
-                new EmailNotification().send(message);
+                notifications[0].send(message);
                 break;
             case 2:
-                new SmsNotification().send(message);
+                notifications[1].send(message);
                 break;
             case 3:
-                new PushNotification().send(message);
+                notifications[2].send(message);
                 break;
             case 4:
-                new TelegramNotification().send(message);
+                notifications[3].send(message);
                 break;
             default:
-                System.out.println("Yanlış seçim etdiniz.");
+                System.out.println("Invalid choice.");
         }
+        scanner.close();
     }
 }
