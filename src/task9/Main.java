@@ -18,8 +18,8 @@ public class Main {
                 }
             }
             System.out.println("-------------------");
-            characters[1].attack();
-            ((Healable) characters[0]).heal(20);
         }
+        characters[1].attack();
+        ((Healable) characters[0]).heal(20);
     }
 }
